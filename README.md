@@ -8,11 +8,12 @@ A clean, single-folder Netflix clone built with vanilla HTML, CSS, and JavaScrip
 - Movie carousels
 - Video player modal
 - Hero banner
-- Mobile-friendly
+- responsive ui with movie trailer.
 
 ## Setup
 1. Download all files into one folder
 2. Open `index.html` in your browser
 3. That's it!
+
 
 ## File Structure
