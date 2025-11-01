@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyFlix Prime - Netflix Clone</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>MYFLIX</h2>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link active">Home</a>
+                <a href="#" class="nav-link">TV Shows</a>
+                <a href="#" class="nav-link">Movies</a>
+                <a href="#" class="nav-link">New & Popular</a>
+                <a href="#" class="nav-link">My List</a>
+            </div>
+            <div class="nav-actions">
+                <button class="search-btn">🔍</button>
+                <button class="profile-btn">👤</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Stranger Things</h1>
+            <p class="hero-description">When a young boy vanishes, a small town uncovers a mystery involving secret experiments, terrifying supernatural forces and one strange little girl.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="playFeaturedMovie()">
+                    <span class="btn-icon">▶</span>
+                    Play
+                </button>
+                <button class="btn btn-secondary" onclick="showMovieInfo()">
+                    <span class="btn-icon">ℹ</span>
+                    More Info
+                </button>
+            </div>
+        </div>
+        <div class="hero-overlay"></div>
+    </section>
+
+    <!-- Movie Sections -->
+    <main class="main-content">
+        <!-- Trending Now -->
+        <section class="movie-section">
+            <h2 class="section-title">Trending Now</h2>
+            <div class="movie-row" id="trending-row">
+                <!-- Movies will be loaded here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Continue Watching -->
+        <section class="movie-section">
+            <h2 class="section-title">Continue Watching</h2>
+            <div class="movie-row" id="continue-row">
+                <!-- Movies will be loaded here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Top Picks -->
+        <section class="movie-section">
+            <h2 class="section-title">Top Picks For You</h2>
+            <div class="movie-row" id="picks-row">
+                <!-- Movies will be loaded here by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Video Player Modal -->
+    <div id="videoModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <video id="moviePlayer" controls>
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    
+    <!-- Add this script for button functionality -->
+    <script>
+        // Button functionality
+        function playFeaturedMovie() {
+            if (window.movies && window.movies.length > 0) {
+                if (window.playMovie) {
+                    window.playMovie(window.movies[0]); // Play the first movie
+                } else {
+                    alert("Video player is loading...");
+                }
+            } else {
+                alert("Movies are still loading...");
+            }
+        }
+
+        function showMovieInfo() {
+            if (window.movies && window.movies.length > 0) {
+                const featuredMovie = window.movies[0];
+                alert(`🎬 ${featuredMovie.title} (${featuredMovie.year})\n\n⭐ Rating: ${featuredMovie.rating}/10\n⏱️ Duration: ${featuredMovie.duration}\n🎭 Genre: ${featuredMovie.genre.join(', ')}\n\n${featuredMovie.description}`);
+            } else {
+                alert("Movie information is loading...");
+            }
+        }
+
+        // Make functions globally available
+        window.playFeaturedMovie = playFeaturedMovie;
+        window.showMovieInfo = showMovieInfo;
+    </script>
+</body>
+</html>
